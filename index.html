@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QTimer - JEE Speed Tracker</title>
+    <meta name="description" content="Track time spent on JEE questions with analytics.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="logo">Q<span>Timer</span></h1>
+            <div class="session-info">
+                <span id="header-today-count">0</span> Qs Today
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            
+            <!-- TIMER VIEW -->
+            <section id="view-timer" class="view active">
+                <div class="glass-card timer-card">
+                    <div class="timer-display">
+                        <svg class="progress-ring" width="240" height="240">
+                            <circle class="progress-ring__circle_bg" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="110" cx="120" cy="120"/>
+                            <circle class="progress-ring__circle" stroke="url(#gradient)" stroke-width="8" fill="transparent" r="110" cx="120" cy="120"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#38BDF8" />
+                                    <stop offset="100%" stop-color="#A78BFA" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="time-text">
+                            <span id="time-display">00:00.0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-meta">
+                        <select id="subject-select" class="input-field">
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Maths">Maths</option>
+                        </select>
+                        <input type="text" id="topic-input" class="input-field" placeholder="Topic (e.g. Kinematics)">
+                        <div class="difficulty-selector">
+                            <button class="diff-btn active" data-level="Easy">Easy</button>
+                            <button class="diff-btn" data-level="Medium">Medium</button>
+                            <button class="diff-btn" data-level="Hard">Hard</button>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button id="btn-start-pause" class="btn btn-primary">
+                            <ion-icon name="play"></ion-icon>
+                        </button>
+                        <button id="btn-submit" class="btn btn-success" disabled>
+                            <ion-icon name="checkmark-done"></ion-icon>
+                        </button>
+                        <button id="btn-reset" class="btn btn-secondary">
+                            <ion-icon name="refresh"></ion-icon>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HISTORY VIEW -->
+            <section id="view-history" class="view">
+                <div class="view-header">
+                    <h2>Recent Questions</h2>
+                    <button id="btn-clear-history" class="btn-text">Clear</button>
+                </div>
+                <div class="history-list" id="history-container">
+                    <!-- History items will be injected here -->
+                    <div class="empty-state">No questions solved yet. Start ticking!</div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS VIEW -->
+            <section id="view-analytics" class="view">
+                <div class="view-header">
+                    <h2>Your Performance</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <p class="stat-label">Total Qs</p>
+                        <h3 class="stat-value" id="stat-total-qs">0</h3>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <p class="stat-label">Avg Time</p>
+                        <h3 class="stat-value" id="stat-avg-time">0s</h3>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <p class="stat-label">Time Spent</p>
+                        <h3 class="stat-value" id="stat-total-time">0m</h3>
+                    </div>
+                </div>
+
+                <div class="chart-container glass-card mt-4">
+                    <h3>Subject Wise Time (Avg)</h3>
+                    <canvas id="subjectChart"></canvas>
+                </div>
+                
+                <div class="chart-container glass-card mt-4">
+                    <h3>Difficulty Distribution</h3>
+                    <canvas id="diffChart"></canvas>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="view-timer">
+                <ion-icon name="timer-outline"></ion-icon>
+                <span>Timer</span>
+            </button>
+            <button class="nav-item" data-target="view-history">
+                <ion-icon name="list-outline"></ion-icon>
+                <span>History</span>
+            </button>
+            <button class="nav-item" data-target="view-analytics">
+                <ion-icon name="bar-chart-outline"></ion-icon>
+                <span>Analytics</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
